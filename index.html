@@ -3,11 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mykonos Aqua — Plumbing &amp; Pool Services, Mykonos</title>
-<meta name="description" content="Mykonos Aqua: installation &amp; maintenance. Plumbing and swimming pool installation &amp; maintenance across Mykonos island.">
+<title>Mykonos Aqua | Plumbing &amp; Swimming Pool Installation &amp; Maintenance, Mykonos Island</title>
+<meta name="description" content="Mykonos Aqua is the trusted plumbing and swimming pool installation &amp; maintenance company on Mykonos Island. Pool construction, leak repair, villa plumbing, emergency call-outs. Call +30 698 978 7742.">
+<meta name="keywords" content="Mykonos Aqua, plumbing Mykonos, pool maintenance Mykonos, pool installation Mykonos, villa plumbing Mykonos, swimming pool company Mykonos, υδραυλικός Μύκονος, πισίνες Μύκονος">
+<link rel="canonical" href="https://mykonosaqua.com/">
+<meta name="robots" content="index, follow">
+
+<!-- Favicon: water drop -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 4C24 4 11 18.5 11 28.5C11 35.4 16.8 41 24 41C31.2 41 37 35.4 37 28.5C37 18.5 24 4 24 4Z' fill='%232BA9B0' stroke='%230E3B52' stroke-width='2'/%3E%3Cpath d='M17 29C17 29 19.5 32 24 32C28.5 32 31 29 31 29' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="Mykonos Aqua | Plumbing &amp; Pool Installation &amp; Maintenance, Mykonos">
+<meta property="og:description" content="Plumbing and swimming pool installation &amp; maintenance across Mykonos Island. Villas, hotels, residences. Call +30 698 978 7742.">
+<meta property="og:url" content="https://mykonosaqua.com/">
+<meta property="og:image" content="https://i.ibb.co/sd2s8pQ7/363a5742-4932-47fb-8397-4bbe10d45a40.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mykonos Aqua | Plumbing &amp; Pool Services, Mykonos">
+<meta name="twitter:description" content="Plumbing and swimming pool installation &amp; maintenance across Mykonos Island.">
+<meta name="twitter:image" content="https://i.ibb.co/sd2s8pQ7/363a5742-4932-47fb-8397-4bbe10d45a40.jpg">
+
+<!-- Structured data for Google -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Mykonos Aqua",
+  "image": "https://i.ibb.co/sd2s8pQ7/363a5742-4932-47fb-8397-4bbe10d45a40.jpg",
+  "url": "https://mykonosaqua.com/",
+  "telephone": "+30 698 978 7742",
+  "email": "info@mykonosaqua.com",
+  "areaServed": "Mykonos Island, Greece",
+  "description": "Plumbing and swimming pool installation & maintenance company serving villas, hotels and residences across Mykonos Island.",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Mykonos",
+    "addressRegion": "South Aegean",
+    "addressCountry": "GR"
+  },
+  "priceRange": "$$"
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
   :root{
     --aegean:#0E3B52;
@@ -521,10 +563,97 @@
   }
   #wa-float:hover #wa-tooltip{opacity:1; transform:translateY(-50%) translateX(-4px);}
 
+  /* ===== Property management partner section ===== */
+  .partner{
+    background:linear-gradient(135deg, var(--aegean-deep) 0%, #0c3a52 100%);
+    color:#fff;padding:90px 0;position:relative;overflow:hidden;
+  }
+  .partner::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 85% 20%, rgba(43,169,176,.18), transparent 55%);
+    pointer-events:none;
+  }
+  .partner-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:56px;align-items:center;position:relative;z-index:2;
+  }
+  .partner h2{font-size:clamp(28px,3.6vw,42px);color:#fdfcfa;max-width:520px;}
+  .partner h2 em{font-style:italic;color:var(--aqua-light);}
+  .partner p.lede{margin-top:16px;font-size:15px;line-height:1.7;color:rgba(255,255,255,.78);max-width:480px;}
+  .partner-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;}
+  .btn-outline-light{
+    border:1px solid rgba(255,255,255,.4);color:#fff;background:transparent;
+  }
+  .btn-outline-light:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+  .partner-card{
+    background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:10px;
+    padding:34px 30px;backdrop-filter:blur(2px);
+  }
+  .partner-card .pm-logo{
+    font-family:'Fraunces',serif;font-size:20px;color:#fff;font-weight:500;margin-bottom:10px;
+    display:flex;align-items:center;gap:9px;
+  }
+  .partner-card .pm-logo i{color:var(--aqua-light);}
+  .partner-card ul{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+  .partner-card li{font-size:13.5px;color:rgba(255,255,255,.75);display:flex;gap:9px;align-items:flex-start;}
+  .partner-card li i{color:var(--aqua-light);margin-top:2px;font-size:12px;}
+
+  /* ===== Modal ===== */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:1100;
+    background:rgba(7,22,30,0.78);
+    display:none;align-items:center;justify-content:center;
+    padding:24px;backdrop-filter:blur(4px);
+  }
+  .modal-overlay.open{display:flex;animation:lbIn .25s ease;}
+  .modal-box{
+    background:var(--plaster);color:var(--ink);
+    border-radius:10px;max-width:480px;width:100%;
+    max-height:88vh;overflow-y:auto;
+    padding:38px 34px 32px;position:relative;
+    box-shadow:0 40px 90px rgba(0,0,0,.4);
+  }
+  .modal-close{
+    position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;
+    background:rgba(14,59,82,.08);border:none;color:var(--aegean-deep);
+    font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;
+    transition:background .25s ease;
+  }
+  .modal-close:hover{background:rgba(14,59,82,.16);}
+  .book-line{font-size:14.5px;color:#3a443f;margin:10px 0 6px;}
+  .field-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .field{
+    border:none;border-bottom:2px solid var(--steel);background:transparent;
+    font-family:'Manrope',sans-serif;font-size:15px;color:var(--ink);
+    padding:6px 2px;outline:none;transition:border-color .2s ease;
+  }
+  .field:focus{border-color:var(--aqua);}
+  .field-err{display:none;color:#c0524a;font-size:11.5px;margin:2px 0 0;}
+  .field.invalid{border-color:#c0524a;}
+  .field.invalid + .field-err, .field-row .field.invalid ~ .field-err{display:block;}
+  .radio-row{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;}
+  .radio-row label{display:flex;align-items:center;gap:7px;font-size:13.5px;color:#3a443f;cursor:pointer;}
+  textarea.field{
+    width:100%;min-height:80px;border:1.5px solid rgba(14,59,82,.18);border-radius:6px;
+    padding:10px 12px;resize:vertical;font-size:14px;margin-top:6px;
+  }
+  textarea.field:focus{border-color:var(--aqua);}
+  .checkbox-row{
+    display:flex;align-items:flex-start;gap:9px;margin-top:18px;font-size:12.5px;color:var(--stone);cursor:pointer;
+  }
+  .checkbox-row input{margin-top:2px;}
+  .btn-navy{background:var(--aegean-deep);color:#fff;}
+  .btn-navy:hover{background:#0c3145;transform:translateY(-2px);}
+  .modal-submit{width:100%;justify-content:center;margin-top:22px;border:none;}
+  .modal-success{display:none;text-align:center;padding:20px 0;}
+  .modal-success.show{display:block;}
+  .modal-success i{font-size:46px;color:var(--aqua);margin-bottom:14px;}
+  .modal-success h3{font-size:22px;color:var(--aegean-deep);margin-bottom:8px;}
+  .modal-success p{font-size:14px;color:#4b5651;line-height:1.6;}
+
   /* ===== Responsive ===== */
   @media (max-width:920px){
     nav{display:none;}
-    .intro-grid, .process .wrap, .contact-grid{grid-template-columns:1fr;gap:40px;}
+    .intro-grid, .process .wrap, .contact-grid, .partner-grid{grid-template-columns:1fr;gap:40px;}
     .service-grid{grid-template-columns:1fr;}
     .masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
     .g-a{grid-column:span 2;grid-row:span 2;}
@@ -557,6 +686,7 @@
       <a href="#gallery" data-i18n="nav_projects">Projects</a>
       <a href="#process" data-i18n="nav_process">Process</a>
       <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+      <a href="#management" data-i18n="nav_management">Management</a>
       <a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="lang-switch" id="langSwitch">
@@ -772,6 +902,29 @@
   </div>
 </section>
 
+<section class="partner" id="management">
+  <div class="wrap partner-grid">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--steel-light)" data-i18n="pm_eyebrow">Our partner</p>
+      <h2 data-i18n="pm_title">Own a Property in Mykonos?<br><em>Let Us Manage It For You</em></h2>
+      <p class="lede" data-i18n="pm_lede">From Grace Villa to your own home — our partner Mykonos Management handles bookings, guest relations, housekeeping and maintenance, so you earn more while doing less.</p>
+      <div class="partner-cta">
+        <button class="btn btn-primary" id="openPropMgmtModal" data-i18n="pm_btn_enquire">Enquire About Property Management</button>
+        <a class="btn btn-outline-light" href="https://mykonosmanagement.com/" target="_blank" rel="noopener" data-i18n="pm_btn_visit">Visit mykonosmanagement.com</a>
+      </div>
+    </div>
+    <div class="partner-card reveal">
+      <div class="pm-logo"><i class="fa-solid fa-house-laptop"></i> Mykonos Management</div>
+      <ul>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="pm_li1">Bookings &amp; guest relations across Airbnb, Booking.com and direct</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="pm_li2">Professional housekeeping between every stay</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="pm_li3">Maintenance &amp; emergency call-outs, plumbing and pools included</span></li>
+        <li><i class="fa-solid fa-check"></i> <span data-i18n="pm_li4">Full reporting — you always know what's happening at your property</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="fbrand">
@@ -804,6 +957,52 @@
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm5.6 14.3c-.24.67-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.16-4.93-4.35-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.02.65.5.24.55.81 1.97.88 2.11.07.15.12.32.02.51-.1.19-.16.31-.31.48-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.18.3.8 1.31 1.71 2.13 1.18 1.05 2.16 1.38 2.46 1.53.3.15.48.13.66-.06.18-.19.76-.87.97-1.17.2-.3.4-.25.66-.15.27.1 1.69.8 1.98.94.29.15.48.21.55.34.07.13.07.74-.17 1.41z"/></svg>
 </a>
 
+<!-- Property management enquiry modal -->
+<div class="modal-overlay" id="propMgmtModal">
+  <div class="modal-box">
+    <button class="modal-close" data-close-booking aria-label="Close">&times;</button>
+    <form id="propMgmtForm">
+      <p class="book-line">Hello,</p>
+      <div class="field-row">
+        <span>My name is</span>
+        <input type="text" class="field" id="pm-name" placeholder="Miltos Balas" required>
+      </div>
+      <p class="field-err">This field is required.</p>
+      <p class="book-line">and I own a property in</p>
+      <input type="text" class="field" id="pm-location" style="width:100%" placeholder="e.g. Mykonos Town, Ornos, Aleomandra..." required>
+      <p class="field-err">This field is required.</p>
+      <div class="field-row" style="margin-top:14px;">
+        <span>with</span>
+        <input type="number" min="1" value="1" class="field" style="width:70px" id="pm-bedrooms">
+        <span>bedrooms,</span>
+      </div>
+      <p class="book-line" style="margin-top:18px;">and it is currently</p>
+      <div class="radio-row">
+        <label><input type="radio" name="pm-rented" id="pm-rented-yes" value="yes"> <span>Already rented out</span></label>
+        <label><input type="radio" name="pm-rented" id="pm-rented-no" value="no" checked> <span>Not yet rented</span></label>
+      </div>
+      <p class="book-line" style="margin-top:20px;">My email is</p>
+      <input type="email" class="field" id="pm-email" style="width:100%" placeholder="example@example.com" required>
+      <p class="field-err">This field is required.</p>
+      <p class="book-line">and my mobile is</p>
+      <input type="tel" class="field" id="pm-phone" style="width:100%" placeholder="+30 694 567 8901" required>
+      <p class="field-err">This field is required.</p>
+      <p class="book-line" style="margin-top:20px;">Additional comments</p>
+      <textarea class="field" id="pm-comments" placeholder="Tell us about the property and what you need..."></textarea>
+      <label class="checkbox-row">
+        <input type="checkbox" id="pm-consent">
+        <span>I accept to receive emails with special offers and updates.</span>
+      </label>
+      <button type="submit" class="btn btn-navy modal-submit">Send Enquiry</button>
+    </form>
+    <div class="modal-success" id="propMgmtSuccess">
+      <i class="fa-solid fa-circle-check"></i>
+      <h3>Thank You!</h3>
+      <p>Thank you — we've received your property management enquiry and will be in touch shortly.</p>
+    </div>
+  </div>
+</div>
+
 <!--
   VIDEO: drop your video file into the /images folder (or anywhere relative to this page)
   and update the <source src="..."> attribute in #showcaseVideo above, e.g.:
@@ -835,7 +1034,7 @@
   }
   ringLoop();
   function bindCursorHover(){
-    document.querySelectorAll('a, button, .review-card, figure').forEach(el=>{
+    document.querySelectorAll('a, button, .review-card, figure, .partner-card').forEach(el=>{
       el.addEventListener('mouseenter', ()=>document.body.classList.add('cursor-hover'));
       el.addEventListener('mouseleave', ()=>document.body.classList.remove('cursor-hover'));
     });
@@ -881,14 +1080,18 @@
     dotsWrap.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active', i===idx));
   });
 
-  /* ---------- Video: auto-detect if a real source was added ---------- */
+  /* ---------- Video: show the player, fall back to placeholder only if it truly can't load ---------- */
   const vid = document.getElementById('showcaseVideo');
   const fallback = document.getElementById('videoFallback');
   const vsrc = vid.querySelector('source').getAttribute('src');
   if(vsrc && vsrc.trim() !== ''){
-    fetch(vsrc, {method:'HEAD'}).then(r=>{
-      if(r.ok){ vid.style.display='block'; fallback.style.display='none'; }
-    }).catch(()=>{ /* keep showing the placeholder until the file is reachable */ });
+    vid.style.display = 'block';
+    fallback.style.display = 'none';
+    vid.addEventListener('error', () => {
+      // only the actual <video> failed to load this specific file — show the placeholder again
+      vid.style.display = 'none';
+      fallback.style.display = 'flex';
+    }, true);
   }
 
   /* ---------- Gallery lightbox: click a photo to open it full-size ---------- */
@@ -947,10 +1150,67 @@
   setInterval(spawnDrop, 700);
   spawnDrop();
 
+  /* ---------- Property management modal ---------- */
+  const pmModal = document.getElementById('propMgmtModal');
+  const pmForm = document.getElementById('propMgmtForm');
+  const pmSuccess = document.getElementById('propMgmtSuccess');
+  const openPmBtn = document.getElementById('openPropMgmtModal');
+
+  function openPmModal(){
+    pmModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    pmForm.style.display = 'block';
+    pmSuccess.classList.remove('show');
+  }
+  function closePmModal(){
+    pmModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  if(openPmBtn) openPmBtn.addEventListener('click', openPmModal);
+  pmModal.querySelectorAll('[data-close-booking]').forEach(b=>b.addEventListener('click', closePmModal));
+  pmModal.addEventListener('click', (e)=>{ if(e.target===pmModal) closePmModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && pmModal.classList.contains('open')) closePmModal(); });
+
+  pmForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    let valid = true;
+    const required = [
+      document.getElementById('pm-name'),
+      document.getElementById('pm-location'),
+      document.getElementById('pm-email'),
+      document.getElementById('pm-phone')
+    ];
+    required.forEach(field=>{
+      const errEl = field.parentElement.querySelector('.field-err') || field.nextElementSibling;
+      if(!field.value.trim()){
+        field.classList.add('invalid');
+        if(errEl) errEl.style.display='block';
+        valid = false;
+      } else {
+        field.classList.remove('invalid');
+        if(errEl) errEl.style.display='none';
+      }
+    });
+    if(!valid) return;
+    // Mailto fallback so the enquiry actually reaches you without a backend.
+    const name = document.getElementById('pm-name').value;
+    const location = document.getElementById('pm-location').value;
+    const bedrooms = document.getElementById('pm-bedrooms').value;
+    const rented = document.querySelector('input[name="pm-rented"]:checked').value;
+    const email = document.getElementById('pm-email').value;
+    const phone = document.getElementById('pm-phone').value;
+    const comments = document.getElementById('pm-comments').value;
+    const body = `Name: ${name}\nProperty location: ${location}\nBedrooms: ${bedrooms}\nCurrently rented: ${rented}\nEmail: ${email}\nPhone: ${phone}\nComments: ${comments}`;
+    const mailLink = `mailto:info@mykonosmanagement.com?subject=${encodeURIComponent('Property Management Enquiry — ' + name)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailLink;
+    pmForm.style.display = 'none';
+    pmSuccess.classList.add('show');
+  });
+
   /* ---------- i18n ---------- */
   const dict = {
     en:{
-      nav_services:"Services", nav_projects:"Projects", nav_process:"Process", nav_reviews:"Reviews", nav_contact:"Contact",
+      nav_services:"Services", nav_projects:"Projects", nav_process:"Process", nav_reviews:"Reviews", nav_management:"Management", nav_contact:"Contact",
       hero_eyebrow:"Plumbing &amp; Pool Services · Mykonos Island",
       hero_title:"Clean water,<br><em>quietly</em> running.",
       hero_lede:"From villa plumbing to infinity-edge pools — Mykonos Aqua installs and maintains the water systems behind the island's finest properties. Installation &amp; maintenance, year-round.",
@@ -1008,10 +1268,19 @@
       contact_phone_k:"Phone", contact_email_k:"Email", contact_coverage_k:"Coverage", contact_coverage_v:"Mykonos Island, all areas",
       contact_hours:"Emergency call-outs available outside office hours during high season (May–October).",
       footer_tag:"Plumbing &amp; Pool Services · Mykonos Island © 2026",
-      wa_tooltip:"Chat on WhatsApp"
+      wa_tooltip:"Chat on WhatsApp",
+      pm_eyebrow:"Our partner",
+      pm_title:"Own a Property in Mykonos?<br><em>Let Us Manage It For You</em>",
+      pm_lede:"From Grace Villa to your own home — our partner Mykonos Management handles bookings, guest relations, housekeeping and maintenance, so you earn more while doing less.",
+      pm_btn_enquire:"Enquire About Property Management",
+      pm_btn_visit:"Visit mykonosmanagement.com",
+      pm_li1:"Bookings &amp; guest relations across Airbnb, Booking.com and direct",
+      pm_li2:"Professional housekeeping between every stay",
+      pm_li3:"Maintenance &amp; emergency call-outs, plumbing and pools included",
+      pm_li4:"Full reporting — you always know what's happening at your property"
     },
     sq:{
-      nav_services:"Shërbimet", nav_projects:"Projektet", nav_process:"Procesi", nav_reviews:"Vlerësimet", nav_contact:"Kontakt",
+      nav_services:"Shërbimet", nav_projects:"Projektet", nav_process:"Procesi", nav_reviews:"Vlerësimet", nav_management:"Menaxhimi", nav_contact:"Kontakt",
       hero_eyebrow:"Hidraulikë &amp; Shërbime Pishinash · Ishulli Mykonos",
       hero_title:"Ujë i pastër,<br>që rrjedh <em>në qetësi.</em>",
       hero_lede:"Nga hidraulika e vilave deri te pishinat me skaj infinit — Mykonos Aqua instalon dhe mirëmban sistemet e ujit pas vilave më të mira të ishullit. Instalim &amp; mirëmbajtje, gjatë gjithë vitit.",
@@ -1069,10 +1338,19 @@
       contact_phone_k:"Telefon", contact_email_k:"Email", contact_coverage_k:"Mbulim", contact_coverage_v:"Ishulli Mykonos, të gjitha zonat",
       contact_hours:"Thirrje urgjente në dispozicion jashtë orarit zyrtar gjatë sezonit të lartë (Maj–Tetor).",
       footer_tag:"Hidraulikë &amp; Shërbime Pishinash · Ishulli Mykonos © 2026",
-      wa_tooltip:"Shkruaj në WhatsApp"
+      wa_tooltip:"Shkruaj në WhatsApp",
+      pm_eyebrow:"Partneri ynë",
+      pm_title:"Keni një pronë në Mykonos?<br><em>Lëreni Ne ta Menaxhojmë Për Ju</em>",
+      pm_lede:"Nga Grace Villa deri te shtëpia juaj — partneri ynë Mykonos Management menaxhon rezervimet, marrëdhëniet me mysafirët, pastrimin dhe mirëmbajtjen, që ju të fitoni më shumë duke punuar më pak.",
+      pm_btn_enquire:"Pyetni për Menaxhimin e Pronës",
+      pm_btn_visit:"Vizitoni mykonosmanagement.com",
+      pm_li1:"Rezervime &amp; marrëdhënie me mysafirët në Airbnb, Booking.com dhe drejtpërdrejt",
+      pm_li2:"Pastrim profesional mes çdo qëndrimi",
+      pm_li3:"Mirëmbajtje &amp; thirrje urgjente, hidraulikë dhe pishina të përfshira",
+      pm_li4:"Raportim i plotë — gjithmonë e dini çfarë ndodh në pronën tuaj"
     },
     el:{
-      nav_services:"Υπηρεσίες", nav_projects:"Έργα", nav_process:"Διαδικασία", nav_reviews:"Κριτικές", nav_contact:"Επικοινωνία",
+      nav_services:"Υπηρεσίες", nav_projects:"Έργα", nav_process:"Διαδικασία", nav_reviews:"Κριτικές", nav_management:"Διαχείριση", nav_contact:"Επικοινωνία",
       hero_eyebrow:"Υδραυλικά &amp; Υπηρεσίες Πισίνας · Μύκονος",
       hero_title:"Καθαρό νερό,<br>που κυλά <em>αθόρυβα.</em>",
       hero_lede:"Από τα υδραυλικά της βίλας έως τις πισίνες απεριόριστου ορίζοντα — η Mykonos Aqua εγκαθιστά και συντηρεί τα συστήματα νερού πίσω από τα καλύτερα ακίνητα του νησιού. Εγκατάσταση &amp; συντήρηση, όλο τον χρόνο.",
@@ -1130,7 +1408,16 @@
       contact_phone_k:"Τηλέφωνο", contact_email_k:"Email", contact_coverage_k:"Κάλυψη", contact_coverage_v:"Νησί Μυκόνου, όλες οι περιοχές",
       contact_hours:"Έκτακτες κλήσεις διαθέσιμες εκτός ωραρίου γραφείου κατά την υψηλή σεζόν (Μάιος–Οκτώβριος).",
       footer_tag:"Υδραυλικά &amp; Υπηρεσίες Πισίνας · Μύκονος © 2026",
-      wa_tooltip:"Συνομιλία στο WhatsApp"
+      wa_tooltip:"Συνομιλία στο WhatsApp",
+      pm_eyebrow:"Ο συνεργάτης μας",
+      pm_title:"Έχετε ακίνητο στη Μύκονο;<br><em>Αφήστε εμάς να το Διαχειριστούμε</em>",
+      pm_lede:"Από το Grace Villa έως το δικό σας σπίτι — ο συνεργάτης μας Mykonos Management αναλαμβάνει κρατήσεις, σχέσεις με επισκέπτες, καθαριότητα και συντήρηση, ώστε να κερδίζετε περισσότερα κάνοντας λιγότερα.",
+      pm_btn_enquire:"Ρωτήστε για Διαχείριση Ακινήτου",
+      pm_btn_visit:"Επισκεφθείτε το mykonosmanagement.com",
+      pm_li1:"Κρατήσεις &amp; σχέσεις με επισκέπτες σε Airbnb, Booking.com και απευθείας",
+      pm_li2:"Επαγγελματική καθαριότητα μεταξύ κάθε διαμονής",
+      pm_li3:"Συντήρηση &amp; έκτακτες κλήσεις, υδραυλικά και πισίνες συμπεριλαμβάνονται",
+      pm_li4:"Πλήρης αναφορά — γνωρίζετε πάντα τι συμβαίνει στο ακίνητό σας"
     }
   };
 
