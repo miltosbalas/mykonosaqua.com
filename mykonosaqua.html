@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mykonos Aqua — Plumbing &amp; Pool Services, Mykonos</title>
+<meta name="description" content="Mykonos Aqua: installation &amp; maintenance. Plumbing and swimming pool installation &amp; maintenance across Mykonos island.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --aegean:#0E3B52;
+    --aegean-deep:#082633;
+    --aqua:#2BA9B0;
+    --aqua-light:#7fd6da;
+    --plaster:#F6F3EC;
+    --stone:#8C8579;
+    --steel:#5B8FC7;
+    --steel-light:#9CC1EC;
+    --ink:#13201E;
+    --line: rgba(255,255,255,0.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--plaster);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    cursor:none;
+  }
+  img{display:block;max-width:100%;}
+  a,button{cursor:none;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--steel);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;background:var(--steel);
+    display:inline-block;
+  }
+
+  /* ===== Custom cursor ===== */
+  #cursor-dot, #cursor-ring{
+    position:fixed; left:0; top:0; pointer-events:none; z-index:9999;
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    will-change:transform;
+  }
+  #cursor-dot{
+    width:6px;height:6px;background:var(--aqua-light);
+    transition:opacity .2s ease;
+  }
+  #cursor-ring{
+    width:34px;height:34px;
+    border:1px solid rgba(127,214,218,0.55);
+    transition:width .25s ease, height .25s ease, border-color .25s ease, background .25s ease, opacity .2s ease;
+  }
+  body.cursor-hover #cursor-ring{
+    width:54px;height:54px;
+    background:rgba(127,214,218,0.12);
+    border-color:var(--aqua-light);
+  }
+  @media (hover:none), (pointer:coarse){
+    #cursor-dot, #cursor-ring{display:none;}
+    body, a, button{cursor:auto;}
+  }
+
+  /* ===== Custom scroll progress ===== */
+  #scrollbar-track{
+    position:fixed; top:0; left:0; width:100%; height:3px;
+    z-index:998; background:rgba(255,255,255,0.08);
+  }
+  #scrollbar-fill{
+    height:100%; width:0%;
+    background:linear-gradient(90deg, var(--aqua), var(--steel-light));
+    transition:width .08s linear;
+  }
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--plaster);}
+  ::-webkit-scrollbar-thumb{
+    background:linear-gradient(180deg, var(--aqua), var(--steel));
+    border-radius:6px;
+  }
+  ::-webkit-scrollbar-thumb:hover{background:var(--steel-light);}
+
+  /* ===== Reveal-on-scroll ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+  /* ===== Header ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    padding:18px 0;
+    background:linear-gradient(180deg, rgba(8,38,51,0.85), rgba(8,38,51,0));
+    transition:background .4s ease, padding .3s ease;
+  }
+  header.solid{
+    background:var(--aegean-deep);
+    padding:12px 0;
+    box-shadow:0 6px 24px rgba(0,0,0,.18);
+  }
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;}
+  .brand{
+    display:flex;align-items:center;gap:11px;
+    color:#fff;
+  }
+  .brand-mark{width:34px;height:34px;flex:none;}
+  .brand-mark .wave{
+    transform-origin:center;
+    animation:bob 3.4s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(1.5px);}
+  }
+  .brand-name{font-family:'Fraunces',serif;font-weight:500;font-size:19px;letter-spacing:0.01em;}
+  .brand-name em{font-style:italic;color:var(--aqua-light);}
+  nav{display:flex;align-items:center;gap:26px;}
+  nav a{
+    position:relative;
+    color:rgba(255,255,255,0.82);
+    font-size:13.5px;font-weight:600;letter-spacing:0.02em;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;
+    background:var(--aqua-light);transition:width .3s ease;
+  }
+  nav a:hover{color:#fff;}
+  nav a:hover::after{width:100%;}
+
+  .lang-switch{
+    display:flex;align-items:center;gap:2px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:3px;
+  }
+  .lang-switch button{
+    border:none;background:transparent;
+    color:rgba(255,255,255,.65);
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;font-weight:600;letter-spacing:0.03em;
+    padding:6px 10px;border-radius:16px;
+    transition:background .25s ease, color .25s ease;
+  }
+  .lang-switch button.active{
+    background:var(--aqua);
+    color:var(--aegean-deep);
+  }
+  .nav-call{
+    display:flex;align-items:center;gap:8px;
+    background:var(--aqua);color:var(--aegean-deep);
+    padding:9px 16px;border-radius:30px;font-size:13px;font-weight:700;
+    white-space:nowrap;
+  }
+  .nav-call svg{width:14px;height:14px;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;height:100vh;min-height:640px;
+    display:flex;align-items:flex-end;color:#fff;overflow:hidden;
+  }
+  .hero-img{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;object-position:center 60%;
+    transform:scale(1.06);filter:saturate(1.05);
+    animation:heroZoom 16s ease-in-out infinite alternate;
+  }
+  @keyframes heroZoom{
+    0%{transform:scale(1.06);}
+    100%{transform:scale(1.14);}
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(8,30,42,.35) 0%, rgba(8,30,42,.15) 35%, rgba(7,25,35,.78) 100%);
+  }
+  .hero-content{position:relative;z-index:2;width:100%;padding-bottom:120px;}
+  .hero-content .wrap{display:flex;flex-direction:column;gap:22px;}
+  .hero-content .eyebrow{color:var(--aqua-light);}
+  .hero-content .eyebrow::before{background:var(--aqua-light);}
+  .hero h1{
+    font-size:clamp(40px,6.6vw,84px);max-width:880px;color:#fdfcfa;
+    opacity:0; transform:translateY(24px);
+    animation:heroIn 1s 0.15s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero p.lede{
+    font-size:17px;max-width:480px;color:rgba(255,255,255,.86);line-height:1.6;
+    opacity:0; transform:translateY(24px);
+    animation:heroIn 1s 0.4s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero-cta{
+    display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;
+    opacity:0; transform:translateY(24px);
+    animation:heroIn 1s 0.6s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  .hero .eyebrow{
+    opacity:0; transform:translateY(16px);
+    animation:heroIn 1s 0s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  @keyframes heroIn{to{opacity:1;transform:translateY(0);}}
+  .hero h1 em{font-style:italic;color:var(--aqua-light);}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:14px 26px;border-radius:4px;font-weight:700;font-size:14px;letter-spacing:0.01em;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .btn-primary{background:var(--aqua);color:var(--aegean-deep);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(43,169,176,.35);}
+  .btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff;}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+
+  .scroll-cue{
+    position:absolute; bottom:26px; left:50%; transform:translateX(-50%);
+    z-index:3; display:flex; flex-direction:column; align-items:center; gap:6px;
+    color:rgba(255,255,255,.65); font-size:10.5px; letter-spacing:0.16em; text-transform:uppercase;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .scroll-cue .line{
+    width:1px;height:34px;background:rgba(255,255,255,.4);overflow:hidden;position:relative;
+  }
+  .scroll-cue .line::after{
+    content:"";position:absolute;top:-100%;left:0;width:100%;height:100%;
+    background:var(--aqua-light);
+    animation:cueDrop 2s ease-in-out infinite;
+  }
+  @keyframes cueDrop{
+    0%{top:-100%;} 60%{top:100%;} 100%{top:100%;}
+  }
+
+  /* ===== Waterline divider ===== */
+  .waterline{display:block;width:100%;height:54px;position:relative;z-index:3;}
+  .waterline path{
+    stroke:var(--aqua);stroke-width:2;fill:none;
+    stroke-dasharray:1400;stroke-dashoffset:1400;
+  }
+  .waterline path.draw-anim{animation:draw 2.4s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  .waterline.fill path.fillpath{stroke:none;fill:var(--plaster);animation:none;}
+  section{position:relative;}
+  .sec-top-line{margin-top:-2px;}
+
+  /* ===== Intro / stats ===== */
+  .intro{background:var(--plaster);padding:96px 0 70px;}
+  .intro-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start;}
+  .intro h2{font-size:clamp(28px,3.6vw,42px);color:var(--aegean-deep);}
+  .intro h2 .accent{color:var(--steel);font-style:italic;}
+  .intro-text p{margin-top:22px;font-size:15.5px;line-height:1.75;color:#3a443f;max-width:480px;}
+  .stat-list{display:flex;flex-direction:column;gap:0;border-top:1px solid rgba(14,59,82,0.15);}
+  .stat{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:20px 0;border-bottom:1px solid rgba(14,59,82,0.15);
+    transition:padding-left .3s ease;
+  }
+  .stat:hover{padding-left:8px;}
+  .stat .num{font-family:'Fraunces',serif;font-size:34px;color:var(--aegean);}
+  .stat .label{font-size:13px;color:var(--stone);max-width:220px;text-align:right;letter-spacing:0.01em;}
+
+  /* ===== Services ===== */
+  .services{background:var(--aegean-deep);color:#fff;padding:110px 0 100px;}
+  .services .eyebrow{color:var(--aqua-light);}
+  .services .eyebrow::before{background:var(--aqua-light);}
+  .services-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:58px;flex-wrap:wrap;}
+  .services h2{font-size:clamp(30px,4vw,46px);max-width:560px;color:#fdfcfa;}
+  .services h2 em{font-style:italic;color:var(--aqua-light);}
+  .services-head p{max-width:320px;font-size:14.5px;color:rgba(255,255,255,.7);line-height:1.6;}
+  .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .service-card{
+    background:var(--aegean-deep);padding:40px 36px 36px;
+    display:flex;flex-direction:column;gap:16px;position:relative;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .service-card:hover{background:#0c3145;transform:translateY(-4px);}
+  .service-card .si{width:46px;height:46px;color:var(--aqua-light);}
+  .service-card h3{font-size:22px;color:#fff;font-weight:500;}
+  .service-card .gr{
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.05em;
+    color:var(--steel-light);text-transform:uppercase;
+  }
+  .service-card p{font-size:14px;line-height:1.65;color:rgba(255,255,255,.68);}
+  .service-card ul{list-style:none;margin-top:6px;display:flex;flex-direction:column;gap:8px;}
+  .service-card li{font-size:13px;color:rgba(255,255,255,.78);display:flex;gap:9px;align-items:flex-start;}
+  .service-card li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--aqua-light);margin-top:6px;flex:none;}
+
+  /* ===== Gallery ===== */
+  .gallery{background:var(--plaster);padding:100px 0 110px;}
+  .gallery .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;flex-wrap:wrap;gap:20px;}
+  .gallery h2{font-size:clamp(28px,3.8vw,44px);color:var(--aegean-deep);}
+  .gallery h2 em{font-style:italic;color:var(--steel);}
+  .gallery .head p{max-width:320px;font-size:14px;color:var(--stone);line-height:1.6;}
+  .masonry{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:10px;}
+  .masonry figure{margin:0;overflow:hidden;border-radius:3px;position:relative;background:#ccc;cursor:none;}
+  .masonry img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+  .masonry figure:hover img{transform:scale(1.07);}
+  .masonry figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:14px 14px 10px;
+    background:linear-gradient(180deg, transparent, rgba(8,30,42,.78));
+    color:#fff;font-size:11.5px;font-weight:600;letter-spacing:0.03em;
+    opacity:0;transition:opacity .3s ease;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .masonry figure:hover figcaption{opacity:1;}
+  .figure-zoom{
+    width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:center;flex:none;
+    border:1px solid rgba(255,255,255,.3);
+  }
+  .figure-zoom svg{width:13px;height:13px;}
+  .g-a{grid-column:span 2;grid-row:span 2;}
+  .g-b{grid-column:span 1;grid-row:span 1;}
+  .g-c{grid-column:span 1;grid-row:span 2;}
+  .g-d{grid-column:span 2;grid-row:span 1;}
+
+  /* ===== Lightbox ===== */
+  #lightbox{
+    position:fixed;inset:0;z-index:1000;
+    background:rgba(7,22,30,0.92);
+    display:none;align-items:center;justify-content:center;
+    padding:40px;
+    backdrop-filter:blur(6px);
+  }
+  #lightbox.open{display:flex;animation:lbIn .25s ease;}
+  @keyframes lbIn{from{opacity:0;}to{opacity:1;}}
+  #lightbox img{
+    max-width:90vw;max-height:84vh;object-fit:contain;border-radius:4px;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  #lightbox .lb-cap{
+    position:absolute;bottom:28px;left:0;right:0;text-align:center;
+    color:rgba(255,255,255,.8);font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;
+  }
+  #lightbox .lb-close, #lightbox .lb-prev, #lightbox .lb-next{
+    position:absolute;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);
+    color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    transition:background .25s ease;
+  }
+  #lightbox .lb-close:hover, #lightbox .lb-prev:hover, #lightbox .lb-next:hover{background:rgba(255,255,255,.2);}
+  #lightbox .lb-close{top:24px;right:24px;width:42px;height:42px;}
+  #lightbox .lb-close svg{width:16px;height:16px;}
+  #lightbox .lb-prev, #lightbox .lb-next{top:50%;transform:translateY(-50%);width:48px;height:48px;}
+  #lightbox .lb-prev{left:18px;} #lightbox .lb-next{right:18px;}
+  #lightbox .lb-prev svg, #lightbox .lb-next svg{width:18px;height:18px;}
+
+  /* ===== Video showcase ===== */
+  .showcase{
+    background:#fff;padding:100px 0;
+    border-top:1px solid rgba(14,59,82,.1);
+  }
+  .showcase .head{max-width:560px;margin-bottom:40px;}
+  .showcase h2{font-size:clamp(26px,3.6vw,40px);color:var(--aegean-deep);}
+  .showcase h2 em{font-style:italic;color:var(--steel);}
+  .showcase p{margin-top:14px;font-size:14.5px;color:#4b5651;line-height:1.65;}
+  .video-frame{
+    position:relative;border-radius:8px;overflow:hidden;
+    background:var(--aegean-deep);
+    aspect-ratio:16/9;
+    box-shadow:0 30px 60px -20px rgba(8,38,51,.35);
+  }
+  .video-frame video, .video-frame .video-fallback{
+    width:100%;height:100%;object-fit:cover;display:block;
+  }
+  .video-fallback{
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+    color:rgba(255,255,255,.6);
+  }
+  .video-fallback svg{width:54px;height:54px;color:var(--aqua-light);}
+  .video-fallback span{font-size:13px;font-family:'JetBrains Mono',monospace;letter-spacing:0.04em;}
+
+  /* ===== Process ===== */
+  .process{background:#fff;padding:100px 0;border-top:1px solid rgba(14,59,82,.1);border-bottom:1px solid rgba(14,59,82,.1);}
+  .process .wrap{display:grid;grid-template-columns:0.8fr 1.2fr;gap:70px;}
+  .process h2{font-size:clamp(26px,3.4vw,38px);color:var(--aegean-deep);max-width:340px;}
+  .process h2 em{font-style:italic;color:var(--steel);}
+  .process-steps{display:flex;flex-direction:column;}
+  .pstep{display:grid;grid-template-columns:60px 1fr;gap:22px;padding:26px 0;border-top:1px solid rgba(14,59,82,.12);}
+  .pstep:first-child{border-top:none;}
+  .pstep .pn{font-family:'JetBrains Mono',monospace;color:var(--steel);font-size:13px;padding-top:3px;}
+  .pstep h4{font-family:'Fraunces',serif;font-weight:500;font-size:19px;color:var(--aegean-deep);margin-bottom:6px;}
+  .pstep p{font-size:14px;color:#4b5651;line-height:1.6;max-width:480px;}
+
+  /* ===== Reviews ===== */
+  .reviews{background:var(--plaster);padding:100px 0 110px;overflow:hidden;}
+  .reviews .head{max-width:560px;margin-bottom:46px;}
+  .reviews h2{font-size:clamp(28px,3.8vw,42px);color:var(--aegean-deep);}
+  .reviews h2 em{font-style:italic;color:var(--steel);}
+  .reviews .head p{margin-top:12px;font-size:14px;color:var(--stone);line-height:1.6;}
+  .review-track{
+    display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:10px; -ms-overflow-style:none; scrollbar-width:thin;
+  }
+  .review-card{
+    scroll-snap-align:start;flex:0 0 340px;
+    background:#fff;border-radius:8px;padding:30px 28px;
+    border:1px solid rgba(14,59,82,.08);
+    box-shadow:0 14px 34px -18px rgba(8,38,51,.18);
+    display:flex;flex-direction:column;gap:14px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .review-card:hover{transform:translateY(-6px);box-shadow:0 20px 40px -16px rgba(8,38,51,.28);}
+  .stars{display:flex;gap:3px;color:var(--steel);}
+  .stars svg{width:15px;height:15px;}
+  .review-quote{font-size:14.5px;line-height:1.65;color:#33403c;}
+  .review-author{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(14,59,82,.08);}
+  .review-avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:linear-gradient(135deg, var(--aqua), var(--steel));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-weight:700;font-size:14px;font-family:'Fraunces',serif;
+  }
+  .review-author .meta{display:flex;flex-direction:column;}
+  .review-author .name{font-size:13.5px;font-weight:700;color:var(--aegean-deep);}
+  .review-author .loc{font-size:11.5px;color:var(--stone);}
+  .review-dots{display:flex;gap:8px;justify-content:center;margin-top:26px;}
+  .review-dots button{
+    width:7px;height:7px;border-radius:50%;border:none;background:rgba(14,59,82,.25);
+    transition:background .3s ease, width .3s ease;
+  }
+  .review-dots button.active{background:var(--steel);width:22px;border-radius:5px;}
+
+  /* ===== Contact ===== */
+  .contact{background:var(--aegean-deep);color:#fff;padding:100px 0 90px;position:relative;overflow:hidden;}
+  .contact-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:70px;position:relative;z-index:2;}
+  .contact h2{font-size:clamp(32px,4.4vw,52px);color:#fdfcfa;max-width:480px;}
+  .contact h2 em{font-style:italic;color:var(--aqua-light);}
+  .contact p.lede{margin-top:18px;font-size:15px;color:rgba(255,255,255,.72);max-width:420px;line-height:1.65;}
+  .contact-cta{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap;}
+  .card-box{background:rgba(255,255,255,0.05);border:1px solid var(--line);border-radius:6px;padding:34px 32px;}
+  .contact-row{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .ic{
+    width:38px;height:38px;flex:none;border-radius:50%;
+    background:rgba(43,169,176,.18);display:flex;align-items:center;justify-content:center;color:var(--aqua-light);
+  }
+  .contact-row .ic svg{width:17px;height:17px;}
+  .contact-row .meta{display:flex;flex-direction:column;gap:3px;}
+  .contact-row .meta .k{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,.5);}
+  .contact-row .meta a, .contact-row .meta span.v{font-size:16px;font-weight:600;color:#fff;}
+  .contact-row a:hover{color:var(--aqua-light);}
+  .hours{font-size:13px;color:rgba(255,255,255,.55);margin-top:6px;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--aegean-deep);border-top:1px solid var(--line);color:rgba(255,255,255,.55);padding:26px 0;font-size:12.5px;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer .fbrand{display:flex;align-items:center;gap:8px;color:rgba(255,255,255,.8);font-weight:600;}
+  footer .fbrand svg{width:18px;height:18px;}
+  footer .credit{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.45);}
+  footer .credit a{color:var(--aqua-light);font-weight:600;transition:color .25s ease;}
+  footer .credit a:hover{color:#fff;}
+  .footer-social{display:flex;align-items:center;gap:10px;}
+  .footer-social a{
+    width:32px;height:32px;border-radius:50%;
+    background:rgba(255,255,255,.07);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.7);
+    transition:background .25s ease, color .25s ease, transform .25s ease;
+  }
+  .footer-social a:hover{background:var(--aqua);color:var(--aegean-deep);transform:translateY(-2px);}
+  .footer-social svg{width:15px;height:15px;}
+
+  /* ===== WhatsApp floating button ===== */
+  #wa-float{
+    position:fixed; right:24px; bottom:24px; z-index:900;
+    width:60px;height:60px;border-radius:50%;
+    background:linear-gradient(160deg, #2BA9B0, #1f8a90);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 12px 30px -6px rgba(8,38,51,.45);
+    overflow:visible;
+  }
+  #wa-float svg{width:28px;height:28px;color:#fff;position:relative;z-index:3;}
+  .wa-pulse{
+    position:absolute;inset:0;border-radius:50%;
+    border:2px solid rgba(43,169,176,.55);
+    animation:waPulse 2.4s ease-out infinite;
+  }
+  @keyframes waPulse{
+    0%{transform:scale(1);opacity:.8;}
+    100%{transform:scale(1.7);opacity:0;}
+  }
+  .wa-drop{
+    position:absolute; border-radius:50% 50% 50% 0;
+    background:var(--aqua-light);
+    opacity:0; pointer-events:none;
+  }
+  @keyframes dropFall{
+    0%{transform:translateY(-18px) rotate(45deg) scale(0.4); opacity:0;}
+    25%{opacity:.9;}
+    100%{transform:translateY(34px) rotate(45deg) scale(1); opacity:0;}
+  }
+  .wa-drop{animation:dropFall 2.6s ease-in infinite;}
+  #wa-tooltip{
+    position:absolute; right:72px; top:50%; transform:translateY(-50%);
+    background:var(--aegean-deep); color:#fff; padding:8px 14px; border-radius:6px;
+    font-size:12.5px; font-weight:600; white-space:nowrap;
+    opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+  }
+  #wa-float:hover #wa-tooltip{opacity:1; transform:translateY(-50%) translateX(-4px);}
+
+  /* ===== Responsive ===== */
+  @media (max-width:920px){
+    nav{display:none;}
+    .intro-grid, .process .wrap, .contact-grid{grid-template-columns:1fr;gap:40px;}
+    .service-grid{grid-template-columns:1fr;}
+    .masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;}
+    .g-a{grid-column:span 2;grid-row:span 2;}
+    .g-d{grid-column:span 2;}
+    .stat .label{text-align:left;}
+    body{cursor:auto;}
+    #cursor-dot,#cursor-ring{display:none;}
+    #wa-tooltip{display:none;}
+    footer .wrap{flex-direction:column;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor-ring"></div>
+<div id="cursor-dot"></div>
+<div id="scrollbar-track"><div id="scrollbar-fill"></div></div>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 4C24 4 11 18.5 11 28.5C11 35.4 16.8 41 24 41C31.2 41 37 35.4 37 28.5C37 18.5 24 4 24 4Z" stroke="#7fd6da" stroke-width="2"/>
+        <path class="wave" d="M17 29C17 29 19.5 32 24 32C28.5 32 31 29 31 29" stroke="#7fd6da" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Mykonos <em>Aqua</em></span>
+    </div>
+    <nav>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#gallery" data-i18n="nav_projects">Projects</a>
+      <a href="#process" data-i18n="nav_process">Process</a>
+      <a href="#reviews" data-i18n="nav_reviews">Reviews</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="lang-switch" id="langSwitch">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="sq">AL</button>
+      <button data-lang="el">EL</button>
+    </div>
+    <a class="nav-call" href="tel:+306989787742">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.32 1.6.6 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.27a2 2 0 0 1 2.11-.45c.76.28 1.55.48 2.36.6A2 2 0 0 1 22 16.92z"/></svg>
+      <span>+30 698 978 7742</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <img class="hero-img" src="https://i.ibb.co/sd2s8pQ7/363a5742-4932-47fb-8397-4bbe10d45a40.jpg" alt="Infinity pool overlooking Mykonos Town and the Aegean Sea">
+  <div class="hero-content">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero_eyebrow">Plumbing &amp; Pool Services · Mykonos Island</p>
+      <h1 data-i18n="hero_title">Clean water,<br><em>quietly</em> running.</h1>
+      <p class="lede" data-i18n="hero_lede">From villa plumbing to infinity-edge pools — Mykonos Aqua installs and maintains the water systems behind the island's finest properties. Installation &amp; maintenance, year-round.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="tel:+306989787742" data-i18n="hero_btn_call">Call now — +30 698 978 7742</a>
+        <a class="btn btn-ghost" href="#services" data-i18n="hero_btn_services">See our services</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span data-i18n="scroll_cue">Scroll</span><div class="line"></div></div>
+</section>
+
+<svg class="waterline fill sec-top-line" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path class="fillpath" d="M0,30 C 100,55 200,5 300,30 C 400,55 500,5 600,30 C 700,55 800,5 900,30 C 1000,55 1100,5 1200,30 L1200,60 L0,60 Z"/>
+</svg>
+
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div class="intro-text reveal">
+      <p class="eyebrow" style="color:var(--steel)" data-i18n="intro_eyebrow">Who we are</p>
+      <h2 data-i18n="intro_title">Mykonos runs on water<br>most people <span class="accent">never see.</span></h2>
+      <p data-i18n="intro_p1">Behind every cliffside infinity pool and every villa shower is a system of pipes, pumps and filtration that has to survive salt air, hard water and a six-month high season without a single failed weekend. We're the team that designs, installs and quietly keeps that system running — for hotels, villas and private homes across the island.</p>
+      <p data-i18n="intro_p2">Two trades, one crew: plumbing and pool engineering, handled by people who understand how Mykonos stone, heat and water actually behave together.</p>
+    </div>
+    <div class="stat-list reveal">
+      <div class="stat"><span class="num">24/7</span><span class="label" data-i18n="stat_1">Emergency call-outs during high season</span></div>
+      <div class="stat"><span class="num">2</span><span class="label" data-i18n="stat_2">Core trades under one roof — plumbing &amp; pool systems</span></div>
+      <div class="stat"><span class="num">100%</span><span class="label" data-i18n="stat_3">Island coverage — villas, hotels, residences</span></div>
+      <div class="stat"><span class="num">Δ</span><span class="label" data-i18n="stat_4">Installation &amp; maintenance contracts</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <h2 data-i18n="services_title">What we keep <em>running.</em></h2>
+      <p data-i18n="services_sub">Two disciplines, handled by specialists, coordinated as one job so nothing falls between trades.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <svg class="si" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4C24 4 11 18.5 11 28.5C11 35.4 16.8 41 24 41C31.2 41 37 35.4 37 28.5C37 18.5 24 4 24 4Z" stroke="currentColor" stroke-width="1.6"/><path d="M17 29C17 29 19.5 32 24 32C28.5 32 31 29 31 29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="gr" data-i18n="s1_tag">Pool Systems</span>
+        <h3 data-i18n="s1_title">Swimming pool installation &amp; maintenance</h3>
+        <p data-i18n="s1_desc">Infinity edges, skimmer pools and spa pools — built right and serviced on a schedule, not a panic.</p>
+        <ul>
+          <li data-i18n="s1_li1">New pool construction &amp; plumbing for villas and hotels</li>
+          <li data-i18n="s1_li2">Pump, filtration &amp; heat pump installation</li>
+          <li data-i18n="s1_li3">Salt &amp; chlorine water treatment systems</li>
+          <li data-i18n="s1_li4">Scheduled cleaning, water balancing &amp; winterising</li>
+          <li data-i18n="s1_li5">Leak detection &amp; tiling / liner repair</li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <svg class="si" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 14h8v8a6 6 0 0 0 6 6h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="14" cy="14" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="34" cy="34" r="4" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="gr" data-i18n="s2_tag">Plumbing</span>
+        <h3 data-i18n="s2_title">Villa &amp; property plumbing</h3>
+        <p data-i18n="s2_desc">Full plumbing systems for new builds, renovations and the homes you actually live in.</p>
+        <ul>
+          <li data-i18n="s2_li1">Bathroom &amp; kitchen plumbing, fixtures &amp; sanitaryware</li>
+          <li data-i18n="s2_li2">Water heaters, pressure pumps &amp; boiler installation</li>
+          <li data-i18n="s2_li3">Hard-water filtration &amp; desalination support</li>
+          <li data-i18n="s2_li4">Leak repair, re-piping &amp; drainage</li>
+          <li data-i18n="s2_li5">Seasonal opening / closing for rental villas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="waterline" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="background:var(--aegean-deep)">
+  <path d="M0,30 C 100,5 200,55 300,30 C 400,5 500,55 600,30 C 700,5 800,55 900,30 C 1000,5 1100,55 1200,30" />
+</svg>
+
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 data-i18n="gallery_title">Work on the <em>island.</em></h2>
+      <p data-i18n="gallery_sub">A look at recent pool and bathroom installations across Mykonos villas and hotels. Click any photo for a closer look.</p>
+    </div>
+    <div class="masonry" id="galleryGrid">
+      <figure class="g-a reveal" data-full="https://i.ibb.co/WW0dwSVK/a1c980a4-bb0f-4655-91b3-381a0d7d3498.jpg"><img src="https://i.ibb.co/WW0dwSVK/a1c980a4-bb0f-4655-91b3-381a0d7d3498.jpg" alt="Wave-shaped infinity pool, aerial view"><figcaption><span data-i18n="g_cap1">Custom pool shape — villa rooftop</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+      <figure class="g-b reveal" data-full="https://i.ibb.co/LDQr2wmq/c11be7f3-7c26-400e-b465-9d851f19db2a.jpg"><img src="https://i.ibb.co/LDQr2wmq/c11be7f3-7c26-400e-b465-9d851f19db2a.jpg" alt="Stone vessel sink bathroom with backlit mirror"><figcaption><span data-i18n="g_cap2">Bathroom fit-out</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+      <figure class="g-b reveal" data-full="https://i.ibb.co/YBF4xZnh/Whats-App-Image-2026-06-26-at-22-42-54.jpg"><img src="https://i.ibb.co/YBF4xZnh/Whats-App-Image-2026-06-26-at-22-42-54.jpg" alt="Aerial view of villa complex with multiple plunge pools"><figcaption><span data-i18n="g_cap3">Multi-villa plunge pools</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+      <figure class="g-c reveal" data-full="https://i.ibb.co/60Vcky52/799dea64-cd16-470c-99ec-eac04b1d50d1.jpg"><img src="https://i.ibb.co/60Vcky52/799dea64-cd16-470c-99ec-eac04b1d50d1.jpg" alt="Stone-walled villa terrace with private pool"><figcaption><span data-i18n="g_cap4">Private terrace pool</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+      <figure class="g-d reveal" data-full="https://i.ibb.co/Q3MHW3m8/7ed77962-4968-4594-a69c-7150af05692d.jpg"><img src="https://i.ibb.co/Q3MHW3m8/7ed77962-4968-4594-a69c-7150af05692d.jpg" alt="Curved infinity pool lounge at night"><figcaption><span data-i18n="g_cap5">Evening pool lounge</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+      <figure class="g-b reveal" data-full="https://i.ibb.co/H8NxzdT/adf77c15-8cb3-4802-98bf-933aaffd008d.jpg"><img src="https://i.ibb.co/H8NxzdT/adf77c15-8cb3-4802-98bf-933aaffd008d.jpg" alt="Bathroom with gold mirror and marble vanity"><figcaption><span data-i18n="g_cap6">Marble vanity install</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+      <figure class="g-b reveal" data-full="https://i.ibb.co/QvSzy3Q1/8e736cf2-15cf-4885-8595-c033f4e69da3.jpg"><img src="https://i.ibb.co/QvSzy3Q1/8e736cf2-15cf-4885-8595-c033f4e69da3.jpg" alt="Concrete bathroom with rain shower and stone basin"><figcaption><span data-i18n="g_cap7">Microcement wet room</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+      <figure class="g-c reveal" data-full="https://i.ibb.co/sd2s8pQ7/363a5742-4932-47fb-8397-4bbe10d45a40.jpg"><img src="https://i.ibb.co/sd2s8pQ7/363a5742-4932-47fb-8397-4bbe10d45a40.jpg" alt="Cliffside infinity pool overlooking the bay"><figcaption><span data-i18n="g_cap8">Cliffside infinity pool</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+      <figure class="g-b reveal" data-full="https://i.ibb.co/pDD6Z3K/0ae41e51-adac-4130-93c8-048a2bb24c27.jpg"><img src="https://i.ibb.co/pDD6Z3K/0ae41e51-adac-4130-93c8-048a2bb24c27.jpg" alt="Close-up of wall-mounted shower mixer fittings"><figcaption><span data-i18n="g_cap9">Brushed fixtures</span><span class="figure-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox: click any gallery photo to open it full-size -->
+<div id="lightbox">
+  <button class="lb-close" id="lbClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <button class="lb-prev" id="lbPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-next" id="lbNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<section class="showcase" id="showcase">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 data-i18n="showcase_title">See it <em>in motion.</em></h2>
+      <p data-i18n="showcase_sub">A short walkthrough of a recent installation.</p>
+    </div>
+    <div class="video-frame reveal">
+      <video id="showcaseVideo" controls poster="https://i.ibb.co/sd2s8pQ7/363a5742-4932-47fb-8397-4bbe10d45a40.jpg" style="display:none;">
+        <source src="images/MYKONOSAQUA.mp4" type="video/mp4">
+      </video>
+      <div class="video-fallback" id="videoFallback">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="video_placeholder">Add your video file — see comment in index.html</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--steel)" data-i18n="process_eyebrow">How a job runs</p>
+      <h2 data-i18n="process_title">One call, <em>one crew,</em> start to finish.</h2>
+    </div>
+    <div class="process-steps reveal">
+      <div class="pstep"><span class="pn">01</span><div><h4 data-i18n="p1_h">Site visit &amp; quote</h4><p data-i18n="p1_p">We come to the property, look at the existing system or the build plans, and give a clear written quote — no surprises mid-job.</p></div></div>
+      <div class="pstep"><span class="pn">02</span><div><h4 data-i18n="p2_h">Installation</h4><p data-i18n="p2_p">Pipework, pumps, fixtures and filtration installed to code, tested under pressure before anything is closed up or tiled over.</p></div></div>
+      <div class="pstep"><span class="pn">03</span><div><h4 data-i18n="p3_h">Handover &amp; walkthrough</h4><p data-i18n="p3_p">We show you exactly what's been installed, how to use it, and what to watch for through the season.</p></div></div>
+      <div class="pstep"><span class="pn">04</span><div><h4 data-i18n="p4_h">Maintenance</h4><p data-i18n="p4_p">Ongoing service visits — water testing, filter cleans, seasonal opening and closing — so the system stays your problem to enjoy, not to manage.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2 data-i18n="reviews_title">What clients <em>say.</em></h2>
+      <p data-i18n="reviews_sub">A few words from villa owners and hotel managers we've worked with this season.</p>
+    </div>
+    <div class="review-track reveal" id="reviewTrack">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-quote" data-i18n="rev1">"Our infinity pool was finished on time, before the first guests of the season arrived. Clean work, no mess left behind."</p>
+        <div class="review-author"><div class="review-avatar">K</div><div class="meta"><span class="name" data-i18n="rev1_name">Klevin S.</span><span class="loc" data-i18n="rev1_loc">Villa owner, Agios Stefanos</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-quote" data-i18n="rev2">"They re-piped our entire kitchen and bathroom in three days. Responsive, tidy, and they actually answer the phone."</p>
+        <div class="review-author"><div class="review-avatar">D</div><div class="meta"><span class="name" data-i18n="rev2_name">Dimitris P.</span><span class="loc" data-i18n="rev2_loc">Hotel manager, Mykonos Town</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-quote" data-i18n="rev3">"We had an emergency leak at midnight in August. Someone was on site within the hour. That's rare here."</p>
+        <div class="review-author"><div class="review-avatar">S</div><div class="meta"><span class="name" data-i18n="rev3_name">Sarah M.</span><span class="loc" data-i18n="rev3_loc">Villa owner, Kalafatis</span></div></div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-quote" data-i18n="rev4">"Pool maintenance contract has been worry-free for two years now. Water is always perfect for guests."</p>
+        <div class="review-author"><div class="review-avatar">A</div><div class="meta"><span class="name" data-i18n="rev4_name">Andrea L.</span><span class="loc" data-i18n="rev4_loc">Property manager, Elia</span></div></div>
+      </div>
+    </div>
+    <div class="review-dots" id="reviewDots"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--aqua-light)" data-i18n="contact_eyebrow">Get in touch</p>
+      <h2 data-i18n="contact_title">Let's talk about <em>your water.</em></h2>
+      <p class="lede" data-i18n="contact_lede">Whether it's a leaking valve this afternoon or a new pool for next season, call or email and we'll get back to you the same day.</p>
+      <div class="contact-cta">
+        <a class="btn btn-primary" href="tel:+306989787742" data-i18n="contact_btn_call">Call +30 698 978 7742</a>
+        <a class="btn btn-ghost" href="mailto:info@mykonosaqua.com" data-i18n="contact_btn_email">Email us</a>
+      </div>
+    </div>
+    <div class="card-box reveal">
+      <div class="contact-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.81.32 1.6.6 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.72-1.27a2 2 0 0 1 2.11-.45c.76.28 1.55.48 2.36.6A2 2 0 0 1 22 16.92z"/></svg></span>
+        <div class="meta"><span class="k" data-i18n="contact_phone_k">Phone</span><a href="tel:+306989787742">+30 698 978 7742</a></div>
+      </div>
+      <div class="contact-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6 12 13 2 6"/></svg></span>
+        <div class="meta"><span class="k" data-i18n="contact_email_k">Email</span><a href="mailto:info@mykonosaqua.com">info@mykonosaqua.com</a></div>
+      </div>
+      <div class="contact-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div class="meta"><span class="k" data-i18n="contact_coverage_k">Coverage</span><span class="v" data-i18n="contact_coverage_v">Mykonos Island, all areas</span></div>
+      </div>
+      <p class="hours" data-i18n="contact_hours">Emergency call-outs available outside office hours during high season (May–October).</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">
+      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 4C24 4 11 18.5 11 28.5C11 35.4 16.8 41 24 41C31.2 41 37 35.4 37 28.5C37 18.5 24 4 24 4Z" stroke="#7fd6da" stroke-width="2"/></svg>
+      Mykonos Aqua
+    </div>
+
+    <div class="footer-social">
+      <!-- Replace the # below with your real Facebook and Instagram profile URLs -->
+      <a href="#" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.16 8.44 9.94v-7.03H7.9v-2.91h2.54V9.74c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.91h-2.34V22c4.78-.78 8.44-4.94 8.44-9.94z"/></svg>
+      </a>
+      <a href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a href="https://wa.me/306989787742" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm5.6 14.3c-.24.67-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.16-4.93-4.35-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.02.65.5.24.55.81 1.97.88 2.11.07.15.12.32.02.51-.1.19-.16.31-.31.48-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.18.3.8 1.31 1.71 2.13 1.18 1.05 2.16 1.38 2.46 1.53.3.15.48.13.66-.06.18-.19.76-.87.97-1.17.2-.3.4-.25.66-.15.27.1 1.69.8 1.98.94.29.15.48.21.55.34.07.13.07.74-.17 1.41z"/></svg>
+      </a>
+    </div>
+
+    <span data-i18n="footer_tag">Plumbing &amp; Pool Services · Mykonos Island © 2026</span>
+    <span class="credit">Made by <a href="https://kl666v.github.io/illusions.tech/" target="_blank" rel="noopener">Illusions Tech</a></span>
+  </div>
+</footer>
+
+<!-- WhatsApp floating button with little falling water drops -->
+<a id="wa-float" href="https://wa.me/306989787742?text=Hi%20Mykonos%20Aqua%2C%20I%27d%20like%20to%20ask%20about..." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span id="wa-tooltip" data-i18n="wa_tooltip">Chat on WhatsApp</span>
+  <span class="wa-pulse"></span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm5.6 14.3c-.24.67-1.4 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.16-4.93-4.35-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.58-.36.77-.36h.55c.18 0 .42-.02.65.5.24.55.81 1.97.88 2.11.07.15.12.32.02.51-.1.19-.16.31-.31.48-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.18.3.8 1.31 1.71 2.13 1.18 1.05 2.16 1.38 2.46 1.53.3.15.48.13.66-.06.18-.19.76-.87.97-1.17.2-.3.4-.25.66-.15.27.1 1.69.8 1.98.94.29.15.48.21.55.34.07.13.07.74-.17 1.41z"/></svg>
+</a>
+
+<!--
+  VIDEO: drop your video file into the /images folder (or anywhere relative to this page)
+  and update the <source src="..."> attribute in #showcaseVideo above, e.g.:
+  <source src="images/MYKONOSAQUA.mp4" type="video/mp4">
+  The script below auto-detects a real, reachable src and swaps the placeholder for the player.
+
+  SOCIAL: update the Facebook/Instagram href="#" links in the footer above with your real profile URLs.
+
+  WHATSAPP: the number used everywhere (floating button + footer icon) is +30 698 978 7742.
+  If that number ever changes, update "306989787742" in both wa.me links (footer + floating button).
+
+  WHATSAPP BUTTON POSITION: it's pinned with `right` and `bottom` on the #wa-float rule near the
+  top of the CSS — change those two values to move it anywhere on screen.
+-->
+
+<script>
+  /* ---------- Custom cursor ---------- */
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove', e=>{
+    mx=e.clientX; my=e.clientY;
+    dot.style.left=mx+'px'; dot.style.top=my+'px';
+  });
+  function ringLoop(){
+    rx += (mx-rx)*0.18; ry += (my-ry)*0.18;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(ringLoop);
+  }
+  ringLoop();
+  function bindCursorHover(){
+    document.querySelectorAll('a, button, .review-card, figure').forEach(el=>{
+      el.addEventListener('mouseenter', ()=>document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', ()=>document.body.classList.remove('cursor-hover'));
+    });
+  }
+  bindCursorHover();
+
+  /* ---------- Scroll progress + header solid ---------- */
+  const header = document.getElementById('siteHeader');
+  const fill = document.getElementById('scrollbar-fill');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('solid', window.scrollY > 40);
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    fill.style.width = pct + '%';
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  },{threshold:0.18});
+  revealEls.forEach(el=>io.observe(el));
+
+  /* ---------- Waterline draw-in animation ---------- */
+  const lines = document.querySelectorAll('.waterline path:not(.fillpath)');
+  const lineIo = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('draw-anim'); lineIo.unobserve(en.target);} });
+  },{threshold:0.4});
+  lines.forEach(l=>lineIo.observe(l));
+
+  /* ---------- Reviews: dots + scroll sync ---------- */
+  const track = document.getElementById('reviewTrack');
+  const dotsWrap = document.getElementById('reviewDots');
+  const cards = track.querySelectorAll('.review-card');
+  cards.forEach((c,i)=>{
+    const b = document.createElement('button');
+    if(i===0) b.classList.add('active');
+    b.addEventListener('click', ()=> c.scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'}));
+    dotsWrap.appendChild(b);
+  });
+  track.addEventListener('scroll', ()=>{
+    const idx = Math.round(track.scrollLeft / cards[0].offsetWidth);
+    dotsWrap.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active', i===idx));
+  });
+
+  /* ---------- Video: auto-detect if a real source was added ---------- */
+  const vid = document.getElementById('showcaseVideo');
+  const fallback = document.getElementById('videoFallback');
+  const vsrc = vid.querySelector('source').getAttribute('src');
+  if(vsrc && vsrc.trim() !== ''){
+    fetch(vsrc, {method:'HEAD'}).then(r=>{
+      if(r.ok){ vid.style.display='block'; fallback.style.display='none'; }
+    }).catch(()=>{ /* keep showing the placeholder until the file is reachable */ });
+  }
+
+  /* ---------- Gallery lightbox: click a photo to open it full-size ---------- */
+  const figures = Array.from(document.querySelectorAll('#galleryGrid figure'));
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCap = document.getElementById('lbCap');
+  let lbIndex = 0;
+
+  function openLightbox(i){
+    lbIndex = i;
+    const f = figures[lbIndex];
+    lbImg.src = f.getAttribute('data-full');
+    lbImg.alt = f.querySelector('img').alt;
+    lbCap.textContent = f.querySelector('figcaption span')?.textContent || '';
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(){
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function showRelative(delta){
+    lbIndex = (lbIndex + delta + figures.length) % figures.length;
+    openLightbox(lbIndex);
+  }
+  figures.forEach((f,i)=>{
+    f.addEventListener('click', ()=>openLightbox(i));
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', ()=>showRelative(-1));
+  document.getElementById('lbNext').addEventListener('click', ()=>showRelative(1));
+  lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) closeLightbox(); });
+  document.addEventListener('keydown', (e)=>{
+    if(!lightbox.classList.contains('open')) return;
+    if(e.key==='Escape') closeLightbox();
+    if(e.key==='ArrowLeft') showRelative(-1);
+    if(e.key==='ArrowRight') showRelative(1);
+  });
+  bindCursorHover();
+
+  /* ---------- WhatsApp floating button: little water drops ---------- */
+  const waFloat = document.getElementById('wa-float');
+  function spawnDrop(){
+    const d = document.createElement('span');
+    d.className = 'wa-drop';
+    const size = 5 + Math.random()*4;
+    d.style.width = size+'px';
+    d.style.height = size+'px';
+    d.style.left = (10 + Math.random()*40) + 'px';
+    d.style.top = '-6px';
+    d.style.animationDelay = (Math.random()*0.4)+'s';
+    waFloat.appendChild(d);
+    setTimeout(()=>d.remove(), 2700);
+  }
+  setInterval(spawnDrop, 700);
+  spawnDrop();
+
+  /* ---------- i18n ---------- */
+  const dict = {
+    en:{
+      nav_services:"Services", nav_projects:"Projects", nav_process:"Process", nav_reviews:"Reviews", nav_contact:"Contact",
+      hero_eyebrow:"Plumbing &amp; Pool Services · Mykonos Island",
+      hero_title:"Clean water,<br><em>quietly</em> running.",
+      hero_lede:"From villa plumbing to infinity-edge pools — Mykonos Aqua installs and maintains the water systems behind the island's finest properties. Installation &amp; maintenance, year-round.",
+      hero_btn_call:"Call now — +30 698 978 7742",
+      hero_btn_services:"See our services",
+      scroll_cue:"Scroll",
+      intro_eyebrow:"Who we are",
+      intro_title:"Mykonos runs on water<br>most people <span class=\"accent\">never see.</span>",
+      intro_p1:"Behind every cliffside infinity pool and every villa shower is a system of pipes, pumps and filtration that has to survive salt air, hard water and a six-month high season without a single failed weekend. We're the team that designs, installs and quietly keeps that system running — for hotels, villas and private homes across the island.",
+      intro_p2:"Two trades, one crew: plumbing and pool engineering, handled by people who understand how Mykonos stone, heat and water actually behave together.",
+      stat_1:"Emergency call-outs during high season",
+      stat_2:"Core trades under one roof — plumbing &amp; pool systems",
+      stat_3:"Island coverage — villas, hotels, residences",
+      stat_4:"Installation &amp; maintenance contracts",
+      services_title:"What we keep <em>running.</em>",
+      services_sub:"Two disciplines, handled by specialists, coordinated as one job so nothing falls between trades.",
+      s1_tag:"Pool Systems", s1_title:"Swimming pool installation &amp; maintenance",
+      s1_desc:"Infinity edges, skimmer pools and spa pools — built right and serviced on a schedule, not a panic.",
+      s1_li1:"New pool construction &amp; plumbing for villas and hotels", s1_li2:"Pump, filtration &amp; heat pump installation",
+      s1_li3:"Salt &amp; chlorine water treatment systems", s1_li4:"Scheduled cleaning, water balancing &amp; winterising",
+      s1_li5:"Leak detection &amp; tiling / liner repair",
+      s2_tag:"Plumbing", s2_title:"Villa &amp; property plumbing",
+      s2_desc:"Full plumbing systems for new builds, renovations and the homes you actually live in.",
+      s2_li1:"Bathroom &amp; kitchen plumbing, fixtures &amp; sanitaryware", s2_li2:"Water heaters, pressure pumps &amp; boiler installation",
+      s2_li3:"Hard-water filtration &amp; desalination support", s2_li4:"Leak repair, re-piping &amp; drainage",
+      s2_li5:"Seasonal opening / closing for rental villas",
+      gallery_title:"Work on the <em>island.</em>",
+      gallery_sub:"A look at recent pool and bathroom installations across Mykonos villas and hotels. Click any photo for a closer look.",
+      g_cap1:"Custom pool shape — villa rooftop", g_cap2:"Bathroom fit-out", g_cap3:"Multi-villa plunge pools",
+      g_cap4:"Private terrace pool", g_cap5:"Evening pool lounge", g_cap6:"Marble vanity install",
+      g_cap7:"Microcement wet room", g_cap8:"Cliffside infinity pool", g_cap9:"Brushed fixtures",
+      showcase_title:"See it <em>in motion.</em>",
+      showcase_sub:"A short walkthrough of a recent installation — drop your own video file in to replace this placeholder.",
+      video_placeholder:"Add your video file — see comment in index.html",
+      process_eyebrow:"How a job runs",
+      process_title:"One call, <em>one crew,</em> start to finish.",
+      p1_h:"Site visit &amp; quote", p1_p:"We come to the property, look at the existing system or the build plans, and give a clear written quote — no surprises mid-job.",
+      p2_h:"Installation", p2_p:"Pipework, pumps, fixtures and filtration installed to code, tested under pressure before anything is closed up or tiled over.",
+      p3_h:"Handover &amp; walkthrough", p3_p:"We show you exactly what's been installed, how to use it, and what to watch for through the season.",
+      p4_h:"Maintenance", p4_p:"Ongoing service visits — water testing, filter cleans, seasonal opening and closing — so the system stays your problem to enjoy, not to manage.",
+      reviews_title:"What clients <em>say.</em>",
+      reviews_sub:"A few words from villa owners and hotel managers we've worked with this season.",
+      rev1:"\"Our infinity pool was finished on time, before the first guests of the season arrived. Clean work, no mess left behind.\"",
+      rev1_name:"Klevin S.", rev1_loc:"Villa owner, Agios Stefanos",
+      rev2:"\"They re-piped our entire kitchen and bathroom in three days. Responsive, tidy, and they actually answer the phone.\"",
+      rev2_name:"Dimitris P.", rev2_loc:"Hotel manager, Mykonos Town",
+      rev3:"\"We had an emergency leak at midnight in August. Someone was on site within the hour. That's rare here.\"",
+      rev3_name:"Sarah M.", rev3_loc:"Villa owner, Kalafatis",
+      rev4:"\"Pool maintenance contract has been worry-free for two years now. Water is always perfect for guests.\"",
+      rev4_name:"Andrea L.", rev4_loc:"Property manager, Elia",
+      contact_eyebrow:"Get in touch",
+      contact_title:"Let's talk about <em>your water.</em>",
+      contact_lede:"Whether it's a leaking valve this afternoon or a new pool for next season, call or email and we'll get back to you the same day.",
+      contact_btn_call:"Call +30 698 978 7742", contact_btn_email:"Email us",
+      contact_phone_k:"Phone", contact_email_k:"Email", contact_coverage_k:"Coverage", contact_coverage_v:"Mykonos Island, all areas",
+      contact_hours:"Emergency call-outs available outside office hours during high season (May–October).",
+      footer_tag:"Plumbing &amp; Pool Services · Mykonos Island © 2026",
+      wa_tooltip:"Chat on WhatsApp"
+    },
+    sq:{
+      nav_services:"Shërbimet", nav_projects:"Projektet", nav_process:"Procesi", nav_reviews:"Vlerësimet", nav_contact:"Kontakt",
+      hero_eyebrow:"Hidraulikë &amp; Shërbime Pishinash · Ishulli Mykonos",
+      hero_title:"Ujë i pastër,<br>që rrjedh <em>në qetësi.</em>",
+      hero_lede:"Nga hidraulika e vilave deri te pishinat me skaj infinit — Mykonos Aqua instalon dhe mirëmban sistemet e ujit pas vilave më të mira të ishullit. Instalim &amp; mirëmbajtje, gjatë gjithë vitit.",
+      hero_btn_call:"Telefono tani — +30 698 978 7742",
+      hero_btn_services:"Shiko shërbimet tona",
+      scroll_cue:"Zbrit",
+      intro_eyebrow:"Kush jemi",
+      intro_title:"Mykonos funksionon me ujë<br>që shumica e njerëzve <span class=\"accent\">nuk e shohin kurrë.</span>",
+      intro_p1:"Pas çdo pishine infinit në shkëmb dhe çdo dushi në vilë, qëndron një sistem gypash, pompash dhe filtrash që duhet të mbijetojë ajrin e kripur, ujin e fortë dhe një sezon turistik gjashtëmuajsh pa asnjë fundjavë të dështuar. Ne jemi ekipi që projekton, instalon dhe mban në punë në qetësi këtë sistem — për hotele, vila dhe shtëpi private në të gjithë ishullin.",
+      intro_p2:"Dy zanate, një ekip i vetëm: hidraulikë dhe inxhinieri pishinash, të kryera nga njerëz që e kuptojnë si sillen vërtet bashkë guri, vapa dhe uji i Mykonos.",
+      stat_1:"Thirrje urgjente gjatë sezonit të lartë",
+      stat_2:"Dy zanate kryesore nën një çati — hidraulikë &amp; sisteme pishinash",
+      stat_3:"Mbulim në të gjithë ishullin — vila, hotele, banesa",
+      stat_4:"Kontrata instalimi &amp; mirëmbajtjeje",
+      services_title:"Çfarë mbajmë <em>në punë.</em>",
+      services_sub:"Dy specialitete, të kryera nga ekspertë, të koordinuara si një punë e vetme që asgjë të mos mbetet pa u mbuluar.",
+      s1_tag:"Sisteme Pishinash", s1_title:"Instalim &amp; mirëmbajtje pishinash",
+      s1_desc:"Skaje infiniti, pishina me skimer dhe spa — ndërtuar mirë dhe shërbyer me orar, jo me panik.",
+      s1_li1:"Ndërtim i pishinave të reja &amp; hidraulikë për vila e hotele", s1_li2:"Instalim pompash, filtrash &amp; pompash nxehtësie",
+      s1_li3:"Sisteme trajtimi me kripë &amp; klor", s1_li4:"Pastrim periodik, balancim uji &amp; mbyllje për dimrin",
+      s1_li5:"Zbulim rrjedhjesh &amp; riparim pllakash / membrane",
+      s2_tag:"Hidraulikë", s2_title:"Hidraulikë vilash &amp; pronash",
+      s2_desc:"Sisteme të plota hidraulike për ndërtime të reja, rinovime dhe shtëpitë ku jetoni vërtet.",
+      s2_li1:"Hidraulikë banjoje &amp; kuzhine, pajisje sanitare", s2_li2:"Boilere, pompa presioni &amp; instalim ngrohësish uji",
+      s2_li3:"Filtrim uji të fortë &amp; mbështetje për dezalinizim", s2_li4:"Riparim rrjedhjesh, ndërrim tubacionesh &amp; kanalizime",
+      s2_li5:"Hapje / mbyllje sezonale për vila me qira",
+      gallery_title:"Punët në <em>ishull.</em>",
+      gallery_sub:"Një vështrim te instalimet e fundit të pishinave dhe banjove në vila e hotele të Mykonos. Kliko çdo foto për ta parë nga afër.",
+      g_cap1:"Formë pishine me porosi — tarracë vile", g_cap2:"Rikonstruksion banje", g_cap3:"Pishina të vogla për shumë vila",
+      g_cap4:"Pishinë private në tarracë", g_cap5:"Lounge pishine në mbrëmje", g_cap6:"Instalim lavamani prej mermeri",
+      g_cap7:"Dhomë lagështie me mikrocimento", g_cap8:"Pishinë infinit në shkëmb", g_cap9:"Pajisje të lëmuara",
+      showcase_title:"Shikoje <em>në lëvizje.</em>",
+      showcase_sub:"Një video e shkurtër e një instalimi të fundit — shto videon tënde për të zëvendësuar këtë vend-mbajtës.",
+      video_placeholder:"Shto videon tënde — shih komentin në index.html",
+      process_eyebrow:"Si zhvillohet një punë",
+      process_title:"Një telefonatë, <em>një ekip,</em> nga fillimi në fund.",
+      p1_h:"Vizitë në vend &amp; ofertë", p1_p:"Vijmë te prona, shikojmë sistemin ekzistues ose planet e ndërtimit, dhe ofrojmë një kosto të qartë me shkrim — pa surpriza në mes të punës.",
+      p2_h:"Instalimi", p2_p:"Tubacionet, pompat, pajisjet dhe filtrat instalohen sipas standardit, testohen me presion para se gjithçka të mbyllet ose të pllakosen sipërfaqet.",
+      p3_h:"Dorëzim &amp; shpjegim", p3_p:"Ju tregojmë saktësisht çfarë është instaluar, si ta përdorni dhe çfarë të vëzhgoni gjatë sezonit.",
+      p4_h:"Mirëmbajtja", p4_p:"Vizita të vazhdueshme shërbimi — testim uji, pastrim filtrash, hapje e mbyllje sezonale — që sistemi të mbetet kënaqësia juaj, jo shqetësimi juaj.",
+      reviews_title:"Çfarë thonë <em>klientët.</em>",
+      reviews_sub:"Disa fjalë nga pronarë vilash dhe drejtues hotelesh me të cilët kemi punuar këtë sezon.",
+      rev1:"\"Pishina jonë me skaj infinit u përfundua në kohë, para mysafirëve të parë të sezonit. Punë e pastër, pa asnjë mbeturinë.\"",
+      rev1_name:"Klevin S.", rev1_loc:"Pronar vile, Agios Stefanos",
+      rev2:"\"Na ndërruan të gjithë hidraulikën e kuzhinës dhe banjos në tre ditë. Të shpejtë, të rregullt, dhe vërtet përgjigjen në telefon.\"",
+      rev2_name:"Dimitris P.", rev2_loc:"Drejtues hoteli, Qyteti i Mykonos",
+      rev3:"\"Patëm një rrjedhje urgjente në mesnatë në gusht. Dikush erdhi brenda një ore. Kjo është e rrallë këtu.\"",
+      rev3_name:"Sarah M.", rev3_loc:"Pronare vile, Kalafatis",
+      rev4:"\"Kontrata e mirëmbajtjes së pishinës ka qenë pa shqetësime për dy vite tani. Uji është gjithmonë perfekt për mysafirët.\"",
+      rev4_name:"Andrea L.", rev4_loc:"Menaxhere prone, Elia",
+      contact_eyebrow:"Na contakto",
+      contact_title:"Le të flasim për <em>ujin tuaj.</em>",
+      contact_lede:"Qoftë një valvulë që rrjedh këtë pasdite ose një pishinë e re për sezonin e ardhshëm, telefononi ose shkruani dhe do t'ju përgjigjemi po atë ditë.",
+      contact_btn_call:"Telefono +30 698 978 7742", contact_btn_email:"Na shkruani",
+      contact_phone_k:"Telefon", contact_email_k:"Email", contact_coverage_k:"Mbulim", contact_coverage_v:"Ishulli Mykonos, të gjitha zonat",
+      contact_hours:"Thirrje urgjente në dispozicion jashtë orarit zyrtar gjatë sezonit të lartë (Maj–Tetor).",
+      footer_tag:"Hidraulikë &amp; Shërbime Pishinash · Ishulli Mykonos © 2026",
+      wa_tooltip:"Shkruaj në WhatsApp"
+    },
+    el:{
+      nav_services:"Υπηρεσίες", nav_projects:"Έργα", nav_process:"Διαδικασία", nav_reviews:"Κριτικές", nav_contact:"Επικοινωνία",
+      hero_eyebrow:"Υδραυλικά &amp; Υπηρεσίες Πισίνας · Μύκονος",
+      hero_title:"Καθαρό νερό,<br>που κυλά <em>αθόρυβα.</em>",
+      hero_lede:"Από τα υδραυλικά της βίλας έως τις πισίνες απεριόριστου ορίζοντα — η Mykonos Aqua εγκαθιστά και συντηρεί τα συστήματα νερού πίσω από τα καλύτερα ακίνητα του νησιού. Εγκατάσταση &amp; συντήρηση, όλο τον χρόνο.",
+      hero_btn_call:"Καλέστε τώρα — +30 698 978 7742",
+      hero_btn_services:"Δείτε τις υπηρεσίες μας",
+      scroll_cue:"Κύλιση",
+      intro_eyebrow:"Ποιοι είμαστε",
+      intro_title:"Η Μύκονος λειτουργεί με νερό<br>που οι περισσότεροι <span class=\"accent\">δεν βλέπουν ποτέ.</span>",
+      intro_p1:"Πίσω από κάθε πισίνα απεριόριστου ορίζοντα στον γκρεμό και κάθε ντουζιέρα βίλας υπάρχει ένα σύστημα σωληνώσεων, αντλιών και φίλτρων που πρέπει να επιβιώσει στον αλμυρό αέρα, στα σκληρά νερά και σε μια εξάμηνη υψηλή σεζόν χωρίς ούτε ένα αποτυχημένο Σαββατοκύριακο. Είμαστε η ομάδα που σχεδιάζει, εγκαθιστά και διατηρεί αθόρυβα αυτό το σύστημα — για ξενοδοχεία, βίλες και ιδιωτικά σπίτια σε όλο το νησί.",
+      intro_p2:"Δύο ειδικότητες, ένα συνεργείο: υδραυλικά και μηχανική πισίνας, από ανθρώπους που καταλαβαίνουν πώς συμπεριφέρονται μαζί η πέτρα, η ζέστη και το νερό της Μυκόνου.",
+      stat_1:"Έκτακτες κλήσεις κατά την υψηλή σεζόν",
+      stat_2:"Δύο βασικές ειδικότητες σε μία ομάδα — υδραυλικά &amp; συστήματα πισίνας",
+      stat_3:"Κάλυψη σε όλο το νησί — βίλες, ξενοδοχεία, κατοικίες",
+      stat_4:"Συμβόλαια εγκατάστασης &amp; συντήρησης",
+      services_title:"Τι κρατάμε <em>σε λειτουργία.</em>",
+      services_sub:"Δύο ειδικότητες, από εξειδικευμένο προσωπικό, συντονισμένες σαν μία δουλειά ώστε να μην μένει τίποτα στη μέση.",
+      s1_tag:"Συστήματα Πισίνας", s1_title:"Εγκατάσταση &amp; συντήρηση πισίνας",
+      s1_desc:"Πισίνες απεριόριστου ορίζοντα, με skimmer και spa — χτισμένες σωστά και συντηρημένες με πρόγραμμα, όχι με πανικό.",
+      s1_li1:"Κατασκευή νέων πισίνων &amp; υδραυλικά για βίλες και ξενοδοχεία", s1_li2:"Εγκατάσταση αντλιών, φίλτρων &amp; αντλιών θερμότητας",
+      s1_li3:"Συστήματα επεξεργασίας νερού με αλάτι &amp; χλώριο", s1_li4:"Προγραμματισμένος καθαρισμός, ισορροπία νερού &amp; χειμερινή προετοιμασία",
+      s1_li5:"Εντοπισμός διαρροών &amp; επισκευή πλακιδίων / μεμβράνης",
+      s2_tag:"Υδραυλικά", s2_title:"Υδραυλικά βίλας &amp; ακινήτου",
+      s2_desc:"Πλήρη υδραυλικά συστήματα για νέες κατασκευές, ανακαινίσεις και τα σπίτια όπου πραγματικά ζείτε.",
+      s2_li1:"Υδραυλικά μπάνιου &amp; κουζίνας, είδη υγιεινής", s2_li2:"Θερμοσίφωνες, αντλίες πίεσης &amp; εγκατάσταση λεβήτων",
+      s2_li3:"Φίλτρα σκληρού νερού &amp; υποστήριξη αφαλάτωσης", s2_li4:"Επισκευή διαρροών, αλλαγή σωληνώσεων &amp; αποχέτευση",
+      s2_li5:"Εποχικό άνοιγμα / κλείσιμο για βίλες ενοικίασης",
+      gallery_title:"Έργα στο <em>νησί.</em>",
+      gallery_sub:"Μια ματιά σε πρόσφατες εγκαταστάσεις πισίνας και μπάνιου σε βίλες και ξενοδοχεία της Μυκόνου. Κάντε κλικ σε μια φωτογραφία για μεγέθυνση.",
+      g_cap1:"Πισίνα σχεδιασμένη κατά παραγγελία — ταράτσα βίλας", g_cap2:"Ανακαίνιση μπάνιου", g_cap3:"Μικρές πισίνες για πολλές βίλες",
+      g_cap4:"Ιδιωτική πισίνα σε βεράντα", g_cap5:"Χώρος πισίνας το βράδυ", g_cap6:"Εγκατάσταση μαρμάρινου νιπτήρα",
+      g_cap7:"Μπάνιο με μικροτσιμέντο", g_cap8:"Πισίνα απεριόριστου ορίζοντα σε γκρεμό", g_cap9:"Λεπτεπίλεπτες βρύσες",
+      showcase_title:"Δείτε το <em>σε κίνηση.</em>",
+      showcase_sub:"Ένα σύντομο βίντεο μιας πρόσφατης εγκατάστασης — προσθέστε το δικό σας βίντεο για να αντικαταστήσετε αυτό το placeholder.",
+      video_placeholder:"Προσθέστε το βίντεο σας — δείτε το σχόλιο στο index.html",
+      process_eyebrow:"Πώς γίνεται μια δουλειά",
+      process_title:"Ένα τηλεφώνημα, <em>μία ομάδα,</em> από την αρχή ως το τέλος.",
+      p1_h:"Επίσκεψη &amp; προσφορά", p1_p:"Ερχόμαστε στο ακίνητο, εξετάζουμε το υπάρχον σύστημα ή τα σχέδια κατασκευής, και δίνουμε σαφή γραπτή προσφορά — χωρίς εκπλήξεις στη μέση της δουλειάς.",
+      p2_h:"Εγκατάσταση", p2_p:"Σωληνώσεις, αντλίες, εξαρτήματα και φίλτρα εγκαθίστανται σύμφωνα με τους κανονισμούς, δοκιμάζονται υπό πίεση πριν κλείσει ή πλακοστρωθεί οτιδήποτε.",
+      p3_h:"Παράδοση &amp; επίδειξη", p3_p:"Σας δείχνουμε ακριβώς τι έχει εγκατασταθεί, πώς να το χρησιμοποιείτε και τι να προσέχετε κατά τη σεζόν.",
+      p4_h:"Συντήρηση", p4_p:"Συνεχείς επισκέψεις συντήρησης — έλεγχος νερού, καθαρισμός φίλτρων, εποχικό άνοιγμα και κλείσιμο — ώστε το σύστημα να παραμένει η απόλαυσή σας, όχι η έννοια σας.",
+      reviews_title:"Τι λένε <em>οι πελάτες.</em>",
+      reviews_sub:"Μερικά λόγια από ιδιοκτήτες βιλών και διευθυντές ξενοδοχείων με τους οποίους συνεργαστήκαμε αυτή τη σεζόν.",
+      rev1:"«Η πισίνα μας απεριόριστου ορίζοντα ολοκληρώθηκε εγκαίρως, πριν τους πρώτους επισκέπτες της σεζόν. Καθαρή δουλειά, χωρίς να αφήσουν τίποτα πίσω.»",
+      rev1_name:"Klevin S.", rev1_loc:"Ιδιοκτήτης βίλας, Άγιος Στέφανος",
+      rev2:"«Άλλαξαν όλα τα υδραυλικά της κουζίνας και του μπάνιου μας σε τρεις μέρες. Άμεσοι, τακτοποιημένοι, και απαντούν πραγματικά στο τηλέφωνο.»",
+      rev2_name:"Δημήτρης Π.", rev2_loc:"Διευθυντής ξενοδοχείου, Χώρα Μυκόνου",
+      rev3:"«Είχαμε επείγουσα διαρροή τα μεσάνυχτα τον Αύγουστο. Κάποιος ήρθε εντός μιας ώρας. Αυτό είναι σπάνιο εδώ.»",
+      rev3_name:"Σάρα Μ.", rev3_loc:"Ιδιοκτήτρια βίλας, Καλαφάτης",
+      rev4:"«Το συμβόλαιο συντήρησης πισίνας είναι αμέριμνο εδώ και δύο χρόνια. Το νερό είναι πάντα τέλειο για τους επισκέπτες.»",
+      rev4_name:"Andrea L.", rev4_loc:"Διαχειρίστρια ακινήτου, Ελιά",
+      contact_eyebrow:"Επικοινωνήστε μαζί μας",
+      contact_title:"Ας μιλήσουμε για <em>το νερό σας.</em>",
+      contact_lede:"Είτε είναι μια βαλβίδα που στάζει σήμερα το απόγευμα είτε μια νέα πισίνα για την επόμενη σεζόν, καλέστε ή στείλτε email και θα απαντήσουμε την ίδια μέρα.",
+      contact_btn_call:"Καλέστε +30 698 978 7742", contact_btn_email:"Στείλτε email",
+      contact_phone_k:"Τηλέφωνο", contact_email_k:"Email", contact_coverage_k:"Κάλυψη", contact_coverage_v:"Νησί Μυκόνου, όλες οι περιοχές",
+      contact_hours:"Έκτακτες κλήσεις διαθέσιμες εκτός ωραρίου γραφείου κατά την υψηλή σεζόν (Μάιος–Οκτώβριος).",
+      footer_tag:"Υδραυλικά &amp; Υπηρεσίες Πισίνας · Μύκονος © 2026",
+      wa_tooltip:"Συνομιλία στο WhatsApp"
+    }
+  };
+
+  function applyLang(lang){
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const key = el.getAttribute('data-i18n');
+      if(dict[lang] && dict[lang][key] !== undefined){
+        el.innerHTML = dict[lang][key];
+      }
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('#langSwitch button').forEach(b=>{
+      b.classList.toggle('active', b.getAttribute('data-lang')===lang);
+    });
+    localStorage.setItem('mk_aqua_lang', lang);
+  }
+  document.querySelectorAll('#langSwitch button').forEach(b=>{
+    b.addEventListener('click', ()=>applyLang(b.getAttribute('data-lang')));
+  });
+  const saved = localStorage.getItem('mk_aqua_lang');
+  if(saved) applyLang(saved);
+</script>
+</body>
+</html>
